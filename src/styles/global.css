@@ -105,12 +105,26 @@ p { margin: 0 0 1rem; }
 
 /* ---------- hero ---------- */
 .hero h1 {
-  /* font-family comes from .tagline (DSEG digit-clock font) below */
   font-weight: 400;
+  margin: 6px 0 0;
+}
+.hero .tagline {
+  /* font-family comes from .tagline (DSEG digit-clock font) below */
+  display: block;
   font-size: clamp(36px, 4.4vw, 64px);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  margin: 6px 0 0;
+}
+.hero-offer {
+  display: block;
+  margin-top: 24px;
+  max-width: 840px;
+  font-family: var(--sans);
+  font-size: clamp(25px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 /* The tagline keeps the digit-clock font and the 00 to 01 flip.
    DSEG7 for the digits, DSEG14 for the word, as before website-v4. */
@@ -145,20 +159,21 @@ p { margin: 0 0 1rem; }
 .btn {
   display: inline-flex;
   align-items: center;
-  background: var(--ink);
-  color: var(--bg);
+  background: transparent;
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 15px; font-weight: 500;
   padding: 0 14px;
   height: 44px;
   min-height: 44px;
   text-decoration: none;
-  border: 0;
+  border: 1px solid var(--ink);
   cursor: pointer;
 }
-.btn:hover { background: var(--lime); color: #000a19; }
-.btn-light { background: var(--panel-2); color: var(--ink); }
-.btn-light:hover { background: var(--panel-3); color: var(--ink); }
+.btn:hover { background: var(--panel-2); color: var(--ink); }
+/* One filled main button on the first screen. Everything else is outlined. */
+.btn-primary { background: var(--lime); border-color: var(--lime); color: #000a19; }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 /* ---------- product panels ---------- */
 .panels {
@@ -190,7 +205,7 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--line-dark);
   padding: 2px 7px;
 }
-.panel-col > h3 {
+.panel-col > h2 {
   font-family: var(--mono);
   font-size: 17px; font-weight: 400;
   margin: 22px 0 4px;
@@ -261,6 +276,7 @@ section.block {
 }
 section.block:first-of-type { margin-top: 120px; }
 .block-label {
+  margin: 0;
   font-family: var(--mono);
   font-size: 17px; font-weight: 400;
   letter-spacing: 0;
@@ -287,7 +303,7 @@ section.block:first-of-type { margin-top: 120px; }
 }
 .step:first-child { border-top: 0; padding-top: 6px; }
 .step .n { font-family: var(--mono); color: var(--faint); font-size: 15px; padding-top: 3px; }
-.step h4 { font-family: var(--mono); font-size: 17px; font-weight: 400; margin: 0 0 5px; }
+.step h3 { font-family: var(--mono); font-size: 17px; font-weight: 400; margin: 0 0 5px; }
 .step p { margin: 0; color: var(--muted); font-size: 15px; max-width: 480px; }
 
 /* cell grid (Who is it for) */
