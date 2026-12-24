@@ -1,0 +1,12 @@
+# AgenticPath
+
+> Marketing audit and go-to-market plan for B2B companies with long sales cycles. In two months we find what is broken in your funnel, site, ads and CRM, then build your 90-day plan. Execution is optional.
+
+Month one is an audit of the funnel, site, ads and CRM, ranked by impact. Month two is a go-to-market plan with channel priorities, budgets and a 90-day roadmap. Execution after that is optional, with agents running repeatable research, drafts, checks and reporting, and seniors approving what ships.
+
+## Pages
+
+- [AgenticPath home](https://agenticpath.net/): the offer, who it is for, the problem, and the two-month engagement.
+- [The engagement](https://agenticpath.net/#engagement): month one audit, month two strategy, optional execution.
+- [Talk to us](https://agenticpath.net/#contact): get in touch.
+- [Sitemap](https://agenticpath.net/sitemap-index.xml)

@@ -6,7 +6,41 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Marketing with agentic systems for B2B companies with complex, high-value sales.' } = Astro.props;
+const { title, description = 'Marketing audit and go-to-market plan for B2B companies with long sales cycles. In two months we find what is broken in your funnel, site, ads and CRM, then build your 90-day plan. Execution is optional.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://agenticpath.net').href;
+const ogImage = 'https://agenticpath.net/wordmark.png';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://agenticpath.net/#organization',
+      name: 'AgenticPath',
+      url: 'https://agenticpath.net/',
+      logo: ogImage,
+      description,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://agenticpath.net/#website',
+      name: 'AgenticPath',
+      url: 'https://agenticpath.net/',
+      publisher: { '@id': 'https://agenticpath.net/#organization' },
+    },
+    {
+      '@type': 'Service',
+      '@id': 'https://agenticpath.net/#service',
+      name: 'Marketing audit and go-to-market plan',
+      serviceType: 'Marketing audit and go-to-market strategy for B2B companies with long sales cycles',
+      provider: { '@id': 'https://agenticpath.net/#organization' },
+      description,
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'B2B companies with long sales cycles and high-value deals',
+      },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -24,6 +58,19 @@ const { title, description = 'Marketing with agentic systems for B2B companies w
       })();
     </script>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgenticPath" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="AgenticPath" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +81,7 @@ const { title, description = 'Marketing with agentic systems for B2B companies w
     />
     <link rel="preload" href="fonts/opentui-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href="fonts/opentui-mono-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css" />
     <title>{title}</title>
   </head>
@@ -78,6 +126,9 @@ const { title, description = 'Marketing with agentic systems for B2B companies w
       </main>
     </div>
     <script is:inline>
+      // Interactive essentials first, so taps respond straight away.
+      // Animation and scroll work starts after the page is ready and
+      // pauses while its section is offscreen or the tab is hidden.
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       // Theme toggle, in the rail foot. Dark is the default.
@@ -101,130 +152,6 @@ const { title, description = 'Marketing with agentic systems for B2B companies w
       }
       syncThemeLabel();
 
-      // Journey diagram: light up each stop while the traveller overlaps it.
-      // Driven by the dot's real position, so the light-up can never drift
-      // out of step with the dot the way timed keyframes did.
-      const journey = document.querySelector('.journey');
-      const journeyDot = document.getElementById('journey-dot');
-      const journeyNodes = [1, 2, 3].map((n) => document.querySelector('.journey .node-' + n));
-      if (journey && journeyDot && journeyNodes.every(Boolean) && !reduceMotion.matches) {
-        const syncJourney = () => {
-          const scale = journey.getBoundingClientRect().width / 760;
-          const dot = journeyDot.getBoundingClientRect();
-          const dotX = dot.left + dot.width / 2;
-          const dotY = dot.top + dot.height / 2;
-          let anyLit = false;
-          journeyNodes.forEach((g) => {
-            const c = g.querySelector('.node').getBoundingClientRect();
-            const cx = c.left + c.width / 2;
-            const cy = c.top + c.height / 2;
-            const lit = Math.abs(dotX - cx) < 27 * scale && Math.abs(dotY - cy) < 27 * scale;
-            g.classList.toggle('lit', lit);
-            if (lit) anyLit = true;
-          });
-          journeyDot.classList.toggle('hidden', anyLit);
-          requestAnimationFrame(syncJourney);
-        };
-        requestAnimationFrame(syncJourney);
-      }
-
-      // Hero tagline: the second digit flips 0 to 1 like a digital clock, the first stays 0.
-      const digitB = document.getElementById('digit-b');
-      if (digitB && !reduceMotion.matches) {
-        setInterval(() => {
-          digitB.classList.add('flipping');
-          setTimeout(() => {
-            digitB.textContent = digitB.textContent === '0' ? '1' : '0';
-          }, 300);
-          setTimeout(() => {
-            digitB.classList.remove('flipping');
-          }, 600);
-        }, 2400);
-      }
-
-      // Terminal panel, typed agent workflow. Static full text when motion is reduced.
-      (function () {
-        var body = document.getElementById('term-body');
-        if (!body) return;
-        var lines = [
-          { html: '<span class="t-prompt">&gt;</span> audit.run <span class="t-dim">--client b2b-services</span>' },
-          { html: '<span class="t-dim">  reading funnel, ads, CRM...</span>' },
-          { html: '<span class="t-dim">  14 findings, ranked by impact</span>' },
-          { html: '<span class="t-prompt">&gt;</span> draft.outreach <span class="t-dim">--accounts 25</span>' },
-          { html: '<span class="t-blue">  Build</span> <span class="t-dim"> · sequence v2, awaiting approval</span>' },
-          { html: '<span class="t-prompt">&gt;</span> report.weekly' },
-          { html: '<span class="t-dim">  pipeline + pacing, sent to client</span>' },
-          { html: '<span class="t-dim">  esc interrupt, a human decides</span>' }
-        ];
-        function renderFull() {
-          body.innerHTML = lines.map(function (l) { return '<div class="t-line">' + l.html + '</div>'; }).join('');
-        }
-        if (reduceMotion.matches) { renderFull(); return; }
-        // Show the finished run first, then replay it typed after a pause.
-        renderFull();
-        setTimeout(function () { body.innerHTML = ''; newLine(); tick(); }, 7000);
-        var plain = [
-          '> audit.run --client b2b-services',
-          '  reading funnel, ads, CRM...',
-          '  14 findings, ranked by impact',
-          '> draft.outreach --accounts 25',
-          '  Build · sequence v2, awaiting approval',
-          '> report.weekly',
-          '  pipeline + pacing, sent to client',
-          '  esc interrupt, a human decides'
-        ];
-        var lineIdx = 0, charIdx = 0, current = null;
-        function newLine() {
-          current = document.createElement('div');
-          current.className = 't-line';
-          body.appendChild(current);
-        }
-        function tick() {
-          if (lineIdx >= plain.length) {
-            setTimeout(function () { body.innerHTML = ''; lineIdx = 0; charIdx = 0; newLine(); tick(); }, 5200);
-            return;
-          }
-          if (!current) newLine();
-          var text = plain[lineIdx];
-          charIdx++;
-          current.textContent = text.slice(0, charIdx);
-          if (charIdx >= text.length) {
-            current.innerHTML = lines[lineIdx].html;
-            lineIdx++; charIdx = 0; current = null;
-            setTimeout(tick, 340);
-          } else {
-            setTimeout(tick, 22);
-          }
-        }
-      })();
-
-      // Scroll spy for the left rail. Scroll-position based: the active
-      // section is the last one whose top has passed a quarter of the
-      // viewport, so a section scrolled to the top (e.g. after clicking
-      // its rail link) is the active one, and a short section like #who
-      // is never skipped for the section after it.
-      (function () {
-        var ids = ['product', 'who', 'problem', 'engagement', 'contact'];
-        var links = {};
-        ids.forEach(function (id) {
-          var a = document.querySelector('[data-spy="' + id + '"]');
-          if (a) links[id] = a;
-        });
-        function spy() {
-          var pos = window.scrollY + window.innerHeight * 0.25;
-          var current = ids[0];
-          ids.forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el && el.getBoundingClientRect().top + window.scrollY <= pos) current = id;
-          });
-          ids.forEach(function (id) {
-            if (links[id]) links[id].classList.toggle('active', id === current);
-          });
-        }
-        window.addEventListener('scroll', spy, { passive: true });
-        spy();
-      })();
-
       // Hamburger: on narrow widths the rail nav sits behind the menu button.
       (function () {
         var btn = document.getElementById('btn-menu');
@@ -241,6 +168,181 @@ const { title, description = 'Marketing with agentic systems for B2B companies w
           });
         });
       })();
+
+      function whenReady(fn) {
+        if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 });
+        else setTimeout(fn, 200);
+      }
+      // Calls onChange(true) while the element is onscreen and the tab is
+      // visible, onChange(false) otherwise.
+      function watchVisible(el, onChange) {
+        if (!el || !('IntersectionObserver' in window)) { onChange(true); return; }
+        let onscreen = false;
+        const update = () => onChange(onscreen && !document.hidden);
+        new IntersectionObserver((entries) => {
+          onscreen = entries[0].isIntersecting;
+          update();
+        }).observe(el);
+        document.addEventListener('visibilitychange', update);
+      }
+
+      whenReady(function () {
+        // Journey diagram: light up each stop while the traveller overlaps it.
+        // Driven by the dot's real position, so the light-up can never drift
+        // out of step with the dot the way timed keyframes did. The frame
+        // loop only runs while the diagram is onscreen.
+        const journey = document.querySelector('.journey');
+        const journeyDot = document.getElementById('journey-dot');
+        const journeyNodes = [1, 2, 3].map((n) => document.querySelector('.journey .node-' + n));
+        if (journey && journeyDot && journeyNodes.every(Boolean) && !reduceMotion.matches) {
+          let running = false;
+          const syncJourney = () => {
+            if (!running) return;
+            const scale = journey.getBoundingClientRect().width / 760;
+            const dot = journeyDot.getBoundingClientRect();
+            const dotX = dot.left + dot.width / 2;
+            const dotY = dot.top + dot.height / 2;
+            let anyLit = false;
+            journeyNodes.forEach((g) => {
+              const c = g.querySelector('.node').getBoundingClientRect();
+              const cx = c.left + c.width / 2;
+              const cy = c.top + c.height / 2;
+              const lit = Math.abs(dotX - cx) < 27 * scale && Math.abs(dotY - cy) < 27 * scale;
+              g.classList.toggle('lit', lit);
+              if (lit) anyLit = true;
+            });
+            journeyDot.classList.toggle('hidden', anyLit);
+            requestAnimationFrame(syncJourney);
+          };
+          watchVisible(journey, (visible) => {
+            if (visible && !running) { running = true; requestAnimationFrame(syncJourney); }
+            else if (!visible) running = false;
+          });
+        }
+
+        // Hero tagline: the second digit flips 0 to 1 like a digital clock,
+        // the first stays 0. Paused while the hero is offscreen.
+        const digitB = document.getElementById('digit-b');
+        if (digitB && !reduceMotion.matches) {
+          let heroVisible = true;
+          watchVisible(digitB, (visible) => { heroVisible = visible; });
+          setInterval(() => {
+            if (!heroVisible) return;
+            digitB.classList.add('flipping');
+            setTimeout(() => {
+              digitB.textContent = digitB.textContent === '0' ? '1' : '0';
+            }, 300);
+            setTimeout(() => {
+              digitB.classList.remove('flipping');
+            }, 600);
+          }, 2400);
+        }
+
+        // Terminal panel, typed agent workflow. Static full text when motion
+        // is reduced. Typing starts when the panel first scrolls into view,
+        // so it costs nothing while the visitor is on the first screen.
+        (function () {
+          var body = document.getElementById('term-body');
+          if (!body) return;
+          var lines = [
+            { html: '<span class="t-prompt">&gt;</span> audit.run <span class="t-dim">--client b2b-services</span>' },
+            { html: '<span class="t-dim">  reading funnel, ads, CRM...</span>' },
+            { html: '<span class="t-dim">  14 findings, ranked by impact</span>' },
+            { html: '<span class="t-prompt">&gt;</span> draft.outreach <span class="t-dim">--accounts 25</span>' },
+            { html: '<span class="t-blue">  Build</span> <span class="t-dim"> · sequence v2, awaiting approval</span>' },
+            { html: '<span class="t-prompt">&gt;</span> report.weekly' },
+            { html: '<span class="t-dim">  pipeline + pacing, sent to client</span>' },
+            { html: '<span class="t-dim">  esc interrupt, a human decides</span>' }
+          ];
+          function renderFull() {
+            body.innerHTML = lines.map(function (l) { return '<div class="t-line">' + l.html + '</div>'; }).join('');
+          }
+          renderFull();
+          if (reduceMotion.matches) return;
+          var plain = [
+            '> audit.run --client b2b-services',
+            '  reading funnel, ads, CRM...',
+            '  14 findings, ranked by impact',
+            '> draft.outreach --accounts 25',
+            '  Build · sequence v2, awaiting approval',
+            '> report.weekly',
+            '  pipeline + pacing, sent to client',
+            '  esc interrupt, a human decides'
+          ];
+          var lineIdx = 0, charIdx = 0, current = null, started = false;
+          function newLine() {
+            current = document.createElement('div');
+            current.className = 't-line';
+            body.appendChild(current);
+          }
+          function tick() {
+            if (document.hidden) { setTimeout(tick, 1000); return; }
+            if (lineIdx >= plain.length) {
+              setTimeout(function () { body.innerHTML = ''; lineIdx = 0; charIdx = 0; newLine(); tick(); }, 5200);
+              return;
+            }
+            if (!current) newLine();
+            var text = plain[lineIdx];
+            charIdx++;
+            current.textContent = text.slice(0, charIdx);
+            if (charIdx >= text.length) {
+              current.innerHTML = lines[lineIdx].html;
+              lineIdx++; charIdx = 0; current = null;
+              setTimeout(tick, 340);
+            } else {
+              setTimeout(tick, 22);
+            }
+          }
+          watchVisible(body, function (visible) {
+            if (!visible || started) return;
+            started = true;
+            // Show the finished run first, then replay it typed after a pause.
+            setTimeout(function () { body.innerHTML = ''; newLine(); tick(); }, 7000);
+          });
+        })();
+
+        // Scroll spy for the left rail. Scroll-position based: the active
+        // section is the last one whose top has passed a quarter of the
+        // viewport, so a section scrolled to the top (e.g. after clicking
+        // its rail link) is the active one, and a short section like #who
+        // is never skipped for the section after it. Section offsets are
+        // cached and scroll handling is throttled to animation frames, so
+        // scrolling never forces layout work per event.
+        (function () {
+          var ids = ['product', 'who', 'problem', 'engagement', 'contact'];
+          var links = {}, offsets = [];
+          ids.forEach(function (id) {
+            var a = document.querySelector('[data-spy="' + id + '"]');
+            if (a) links[id] = a;
+          });
+          function measure() {
+            offsets = ids.map(function (id) {
+              var el = document.getElementById(id);
+              return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
+            });
+          }
+          function spy() {
+            var pos = window.scrollY + window.innerHeight * 0.25;
+            var current = ids[0];
+            ids.forEach(function (id, i) {
+              if (offsets[i] <= pos) current = id;
+            });
+            ids.forEach(function (id) {
+              if (links[id]) links[id].classList.toggle('active', id === current);
+            });
+          }
+          var ticking = false;
+          window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; spy(); });
+          }, { passive: true });
+          window.addEventListener('resize', function () { measure(); spy(); });
+          window.addEventListener('load', function () { measure(); spy(); });
+          measure();
+          spy();
+        })();
+      });
     </script>
   </body>
 </html>
