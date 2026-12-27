@@ -1,0 +1,77 @@
+---
+import Tabs from './Tabs.astro';
+
+const stages = [
+  { name: 'Audit', when: 'Month one', gate: 'teal' },
+  { name: 'Strategy', when: 'Month two', gate: 'magenta' },
+  { name: 'Execution', when: 'Optional', gate: 'gold' },
+];
+const findings = [
+  ['High', 'No visibility in AI answers', 'AI answers for your category name three competitors. You are absent.'],
+  ['High', 'No analytics on the site', 'Nobody can say which visits turn into customers.'],
+  ['Medium', 'New enquiries have no owner', 'Replies depend on who sees the email first.'],
+  ['Good', 'Offer pages', 'Clear, fast, credible. Keep.'],
+];
+const plan = [
+  ['Google and AI answers', 'Slow, organic'],
+  ['Search ads', 'Fast, paid'],
+  ['Bring visitors back', 'Fast, paid'],
+  ['Direct outreach', 'Named accounts'],
+  ['Content and design', 'Supports all'],
+  ['Social', 'Proof and reach'],
+];
+const work = [
+  ['Agents', 'Draft outreach for 25 accounts'],
+  ['Our experts', 'Check it against your messaging'],
+  ['You', 'Approve it, or ask for a change'],
+  ['Agents', 'Send the weekly report on pipeline and budget'],
+];
+const tone: Record<string, string> = { High: 'attention', Medium: '', Good: 'gain' };
+---
+<Tabs id="stages" label="Stages of the engagement" kind="steps">
+  <Fragment slot="buttons">
+    {stages.map((s, i) => (
+      <button type="button" class={`gate ${s.gate}`} data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <i aria-hidden="true"></i><span><b>{s.name}</b>{s.when}</span>
+      </button>
+    ))}
+  </Fragment>
+  <div class="view" data-view>
+    <div class="what">
+      <h3 class="subheading">Audit</h3>
+      <p>We look at how customers find you today, your site and your competitors, and rank what to build first.</p>
+    </div>
+    <div>
+      <div class="ap-head"><span class="ap-label">Findings, week 2</span><span class="ap-pill draft">Sample</span></div>
+      <ul class="lines">
+        {findings.map(([level, name, note]) => (
+          <li><div><b>{name}</b><p>{note}</p></div><span class={`ap-pill ${tone[level]}`}>{level}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="view" data-view>
+    <div class="what">
+      <h3 class="subheading">Strategy</h3>
+      <p>A go-to-market plan with channel priorities, budgets and a 90-day roadmap. After this, you decide who runs it.</p>
+    </div>
+    <div>
+      <div class="ap-head"><span class="ap-label">Channel plan</span><span class="ap-pill draft">Sample</span></div>
+      <ul class="lines">
+        {plan.map(([name, note]) => <li><b>{name}</b><span class="ap-muted">{note}</span></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="view" data-view>
+    <div class="what">
+      <h3 class="subheading">Execution</h3>
+      <p>Agents run the repeatable work: research, drafts, checks and reporting. Our experts check it. You approve. You don't do the marketing.</p>
+    </div>
+    <div>
+      <div class="ap-head"><span class="ap-label">One week of work</span><span class="ap-pill draft">Sample</span></div>
+      <ul class="lines">
+        {work.map(([who, what]) => <li><b>{what}</b><span class="ap-muted">{who}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</Tabs>

@@ -1,0 +1,27 @@
+---
+import horizon from '../design-system/alternatives/arcade/assets/backgrounds/horizon.svg?url';
+import { bookingPath, formUrl } from '../config';
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <img class="scene" src={horizon} alt="" loading="lazy" />
+  <div class="wrap">
+    <div class="ap-glass panel" data-reveal>
+      <div>
+        <h2 class="title" id="contact-title">Tell us what marketing should do.</h2>
+        {bookingPath ? (
+          <p class="lead">Pick a time that suits you.</p>
+          <p class="ap-muted">Prefer to write first? <a href={formUrl}>Send us a short note</a>.</p>
+        ) : (
+          <p class="lead">A short note is enough. We read every message and reply ourselves.</p>
+          <p><a class="ap-btn primary large" href={formUrl} target="_blank" rel="noopener">Write to us<span class="sr"> (opens a form in a new tab)</span></a></p>
+          <p class="ap-muted">Four short questions. We are accepting our first clients.</p>
+        )}
+      </div>
+      {bookingPath && (
+        <div class="tidycal-embed" data-path={bookingPath} data-showavatar="false">
+          <a class="ap-btn primary large" href={`https://tidycal.com/${bookingPath}`}>Choose a time</a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
