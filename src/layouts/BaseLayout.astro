@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Marketing audit and go-to-market plan for B2B companies with long sales cycles. In two months we find what is broken in your funnel, site, ads and CRM, then build your 90-day plan. Execution is optional.' } = Astro.props;
+const { title, description = 'Marketing for founder-led B2B companies that have outgrown word of mouth. In two months we learn how you win customers today and build your first real marketing plan. Then we can run it for you, or you can.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://agenticpath.net').href;
 const ogImage = 'https://agenticpath.net/wordmark.png';
 const structuredData = {
@@ -31,12 +31,12 @@ const structuredData = {
       '@type': 'Service',
       '@id': 'https://agenticpath.net/#service',
       name: 'Marketing audit and go-to-market plan',
-      serviceType: 'Marketing audit and go-to-market strategy for B2B companies with long sales cycles',
+      serviceType: 'Marketing audit and go-to-market strategy for founder-led B2B companies',
       provider: { '@id': 'https://agenticpath.net/#organization' },
       description,
       audience: {
         '@type': 'BusinessAudience',
-        audienceType: 'B2B companies with long sales cycles and high-value deals',
+        audienceType: 'Founder-led B2B companies that grew by word of mouth and have nobody running marketing',
       },
     },
   ],
@@ -246,7 +246,7 @@ const structuredData = {
           if (!body) return;
           var lines = [
             { html: '<span class="t-prompt">&gt;</span> audit.run <span class="t-dim">--client b2b-services</span>' },
-            { html: '<span class="t-dim">  reading funnel, ads, CRM...</span>' },
+            { html: '<span class="t-dim">  reading site, search, competitors...</span>' },
             { html: '<span class="t-dim">  14 findings, ranked by impact</span>' },
             { html: '<span class="t-prompt">&gt;</span> draft.outreach <span class="t-dim">--accounts 25</span>' },
             { html: '<span class="t-blue">  Build</span> <span class="t-dim"> · sequence v2, awaiting approval</span>' },
@@ -261,7 +261,7 @@ const structuredData = {
           if (reduceMotion.matches) return;
           var plain = [
             '> audit.run --client b2b-services',
-            '  reading funnel, ads, CRM...',
+            '  reading site, search, competitors...',
             '  14 findings, ranked by impact',
             '> draft.outreach --accounts 25',
             '  Build · sequence v2, awaiting approval',
