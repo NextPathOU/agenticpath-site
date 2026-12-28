@@ -21,7 +21,7 @@ A push to `main` publishes the site through `.github/workflows/deploy.yml`. Clou
 | `functions/api/note.ts` | Receives the "Drop us a note" form. Runs on Cloudflare Pages |
 | `src/config.ts` | Where notes are sent, and the backup form |
 | `src/pages/index.astro` | The homepage text and the order of its sections |
-| `src/components/` | The loop, the engagement, the programs, the demo portal and the contact section |
+| `src/components/` | The backgrounds with fog, the loop, the programs, the demo portal and the contact section |
 | `src/layouts/BaseLayout.astro` | Page head, top bar and footer |
 | `src/scripts/site.ts` | Motion, tabs, the phone menu and sending a note |
 | `src/styles/site.css` | Layout of this website only |

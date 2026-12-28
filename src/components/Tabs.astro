@@ -1,14 +1,12 @@
 ---
-// A row of buttons that switch one lit panel. Each panel is a slot named after its position.
-// Without JavaScript every panel is shown, one below the other.
+// A panel beside a rail of tiles that switch it. Without JavaScript every view is shown, one below the other.
 interface Props {
   id: string;
   label: string;
-  kind: 'steps' | 'rail';
 }
-const { id, label, kind } = Astro.props;
+const { id, label } = Astro.props;
 ---
-<div class:list={['tabs', kind === 'rail' && 'ap-split']} id={id} data-tabs={kind}>
+<div class="tabs ap-split" id={id}>
   <div class="tab-buttons" role="group" aria-label={label}><slot name="buttons" /></div>
   <div class="ap-glass stage"><slot /></div>
 </div>

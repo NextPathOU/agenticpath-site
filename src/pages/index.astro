@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Engagement from '../components/Engagement.astro';
+import Scene from '../components/Scene.astro';
 import Demo from '../components/Demo.astro';
 import Loop from '../components/Loop.astro';
 import Programs from '../components/Programs.astro';
 import Contact from '../components/Contact.astro';
-import gates from '../design-system/alternatives/arcade/assets/backgrounds/gates.svg?url';
 
 const problems = [
   ['Nobody owns marketing', 'It gets done between client work, or not at all.'],
@@ -30,17 +29,18 @@ const founders: [string, string, string[]][] = [
   description="Marketing with an expert in the loop, for founder-led B2B companies that have outgrown word of mouth. We turn our own experience into battle-tested practices. Agents follow them, and an expert approves what goes out."
 >
   <section class="cover" aria-labelledby="cover-title">
-    <img class="scene" src={gates} alt="" />
+    <Scene gates />
     <div class="wrap">
       <h1 class="hero" id="cover-title">Marketing with an expert in the loop.</h1>
-      <p class="lead">Anyone can ask AI for marketing. We turn our own knowledge and experience into battle-tested practices. AI agents follow them, and an expert approves what goes out.</p>
+      <p class="lead">AI agents run our battle-tested practices. An expert approves what goes out.</p>
       <p class="for">For founder-led B2B companies that have outgrown word of mouth.</p>
       <p class="actions" id="cover-actions"><a class="ap-btn primary large" href="#contact">Drop us a note</a><a class="ap-btn large" href="#demo">See the demo</a></p>
     </div>
   </section>
 
   <section class="wrap block" id="problem" aria-labelledby="problem-title">
-    <h2 class="title" id="problem-title">Referrals got you here. They will not get you to the next stage.</h2>
+    <h2 class="ap-label signal" id="problem-title">The problem</h2>
+    <p class="title">Referrals got you here. They will not get you to the next stage.</p>
     <ul class="cards" data-reveal>
       {problems.map(([name, note]) => <li class="ap-glass quiet"><h3 class="card-title">{name}</h3><p>{note}</p></li>)}
     </ul>
@@ -50,12 +50,6 @@ const founders: [string, string, string[]][] = [
     <h2 class="title" id="loop-title">AI can write marketing. Experience knows what works.</h2>
     <p class="lead">Claude or ChatGPT will give everyone an answer. Knowing which answer is right takes years of doing the work. We put those years into the system, and keep an expert in the loop.</p>
     <div data-reveal><Loop /></div>
-  </section>
-
-  <section class="wrap block" id="engagement" aria-labelledby="engagement-title">
-    <h2 class="title" id="engagement-title">Two months. Then you decide.</h2>
-    <p class="lead">One month to understand how you win customers today. One month to turn that into a plan. Execution after that is your call.</p>
-    <div data-reveal><Engagement /></div>
   </section>
 
   <section class="wrap block" id="programs" aria-labelledby="programs-title">

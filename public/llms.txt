@@ -2,12 +2,11 @@
 
 > Marketing with an expert in the loop, for founder-led B2B companies that have outgrown word of mouth.
 
-AgenticPath turns the knowledge and experience of its founders into battle-tested practices. Agents follow them, and an expert approves what goes out. Month one is an audit of how customers find the company today, its site and its competitors. Month two is a go-to-market plan with channel priorities, budgets and a 90-day roadmap. Execution after that is optional, and picks from twelve programs: ICP targeting, messaging framework, competitive intelligence, SEO / AEO, blog, PR, ambassadors, high-intent bidding, retargeting, competitor targeting, account-based marketing and outbound.
+AgenticPath turns the knowledge and experience of its founders into battle-tested practices. Agents follow them, and an expert approves what goes out. The plan for each company picks from twelve programs: ICP targeting, messaging framework, competitive intelligence, SEO / AEO, blog, PR, ambassadors, high-intent bidding, retargeting, competitor targeting, account-based marketing and outbound.
 
 ## Pages
 
 - [AgenticPath home](https://agenticpath.net/): the offer, who it is for, and who we are.
-- [The engagement](https://agenticpath.net/#engagement): month one audit, month two strategy, optional execution.
 - [Programs](https://agenticpath.net/#programs): the twelve programs.
 - [Drop us a note](https://agenticpath.net/#contact): get in touch.
 - [Sitemap](https://agenticpath.net/sitemap-index.xml)

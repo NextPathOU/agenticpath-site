@@ -2,7 +2,7 @@
 // and a click plays only the part that changed.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const ARRIVE = '.cards > li, .fit > li, .programs > li, .founders > li, .ap-route > li, .tab-buttons > button, .lines > li, .ap-insights > li';
+const ARRIVE = '.cards > li, .fit > li, .programs > li, .founders > li, .ap-route > li, .tab-buttons > button, .ap-insights > li';
 const GROW = '.squares i, .ap-bars > div, .ap-rows > div, .ap-funnel > div';
 
 function play(root: HTMLElement) {
@@ -38,10 +38,9 @@ function countUp(el: HTMLElement) {
 }
 
 // Tabs: one panel at a time.
-document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((tabs) => {
+document.querySelectorAll<HTMLElement>('.tabs').forEach((tabs) => {
   const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[data-pick]')];
   const views = [...tabs.querySelectorAll<HTMLElement>('[data-view]')];
-  const motion = tabs.dataset.tabs === 'steps' ? 'slide' : 'swap';
   let current = 0;
   tabs.classList.add('ready');
   views.forEach((view, i) => (view.hidden = i !== 0));
@@ -51,8 +50,7 @@ document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((tabs) => {
       const view = views[next];
       views[current].hidden = true;
       view.hidden = false;
-      view.style.setProperty('--d', next < current ? '-1' : '1');
-      view.classList.add(motion);
+      view.classList.add('swap');
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === next)));
       current = next;
       play(view);
@@ -78,6 +76,12 @@ if (!calm.matches) {
     seen.observe(el);
   });
 }
+
+// Fog only moves while it is on screen.
+const fog = new IntersectionObserver((entries) =>
+  entries.forEach((entry) => entry.target.classList.toggle('moving', entry.isIntersecting)),
+);
+document.querySelectorAll('[data-fog]').forEach((el) => fog.observe(el));
 
 // The call to action in the bar lights up when no other one is on screen.
 const barCta = document.querySelector('.bar-cta')!;

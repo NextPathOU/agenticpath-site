@@ -27,7 +27,7 @@ const visits = [['Jan', 410], ['Feb', 430], ['Mar', 520], ['Apr', 690], ['May', 
 const sources = [['Google search', 430], ['Ads', 310], ['Direct', 190], ['LinkedIn', 106], ['AI answers', 84]] as const;
 const spend = [['High-intent bidding', 620, 7], ['Competitor targeting', 410, 3], ['Retargeting visitors', 280, 1]] as const;
 ---
-<Tabs id="portal" label="Views of the demo portal" kind="rail">
+<Tabs id="portal" label="Views of the demo portal">
   <Fragment slot="buttons">
     {tiles.map((t, i) => (
       <button type="button" class="ap-tile" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>

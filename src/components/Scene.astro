@@ -1,0 +1,23 @@
+---
+// The Arcade background, with the drifting fog from the customer portal's agent portraits.
+// The gates are a separate layer, so the fog passes behind them.
+import horizon from '../design-system/alternatives/arcade/assets/backgrounds/horizon.svg?url';
+import gatesSvg from '../design-system/alternatives/arcade/assets/backgrounds/gates.svg?raw';
+import fog from '../assets/fog.webp?url';
+
+interface Props {
+  gates?: boolean;
+}
+const { gates = false } = Astro.props;
+
+// gates.svg is the same picture as horizon.svg with the gates drawn last. Keep only those.
+const start = gatesSvg.indexOf('<defs>');
+const firstGate = gatesSvg.indexOf('<g class="gate');
+if (start < 0 || firstGate < 0) throw new Error('gates.svg has changed. Update how Scene.astro cuts out the gates.');
+const gatesOnly = `data:image/svg+xml,${encodeURIComponent(gatesSvg.slice(0, start) + gatesSvg.slice(firstGate))}`;
+---
+<div class="scene" aria-hidden="true">
+  <img src={horizon} alt="" loading={gates ? 'eager' : 'lazy'} />
+  <div class="fog" data-fog style={`--f:url(${fog})`}><i></i><i></i></div>
+  {gates && <img src={gatesOnly} alt="" />}
+</div>
