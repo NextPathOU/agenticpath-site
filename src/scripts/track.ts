@@ -34,17 +34,20 @@ function gtag(..._args: unknown[]) {
   if (!live) console.info('[track]', ..._args);
 }
 
+// Sent with each event by hand: Google's tag drops custom details given to gtag('set').
+const visitor = () => ({ visitor_type: root.dataset.visitor ?? 'person' });
+
 export function track(name: string, details: Record<string, string> = {}) {
-  if (on) gtag('event', name, details);
+  if (on) gtag('event', name, { ...visitor(), ...details });
 }
 
 function start() {
   if (on) return;
   on = true;
   gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-  gtag('set', { visitor_type: root.dataset.visitor ?? 'person' });
   gtag('js', new Date());
   gtag('config', measurementId, {
+    ...visitor(),
     allow_google_signals: false,
     cookie_expires: 180 * 24 * 60 * 60,
     // Open the site once with ?team to keep your own visits out of the reports.
@@ -103,7 +106,6 @@ function watchForAgents() {
   const suspect = () => {
     if (root.dataset.visitor) return;
     root.dataset.visitor = 'agent_suspected';
-    gtag('set', { visitor_type: 'agent_suspected' });
     track('agent_suspected');
   };
   const hint = (what: string) => {
