@@ -34,11 +34,16 @@ function gtag(..._args: unknown[]) {
   if (!live) console.info('[track]', ..._args);
 }
 
-// Sent with each event by hand: Google's tag drops custom details given to gtag('set').
-const visitor = () => ({ visitor_type: root.dataset.visitor ?? 'person' });
+// Google's tag starts itself from the settings in GA4 and ignores details given here to 'config' or 'set', so they
+// travel with each of our events. Its own page_view has no label: count visits with our `visit` event instead.
+const always = () => ({
+  visitor_type: root.dataset.visitor ?? 'person',
+  // Open the site once with ?team to mark your own visits in this browser.
+  ...(saved('team') && { traffic_type: 'internal' }),
+});
 
 export function track(name: string, details: Record<string, string> = {}) {
-  if (on) gtag('event', name, { ...visitor(), ...details });
+  if (on) gtag('event', name, { ...always(), ...details });
 }
 
 function start() {
@@ -46,13 +51,8 @@ function start() {
   on = true;
   gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
-  gtag('config', measurementId, {
-    ...visitor(),
-    allow_google_signals: false,
-    cookie_expires: 180 * 24 * 60 * 60,
-    // Open the site once with ?team to keep your own visits out of the reports.
-    ...(saved('team') && { traffic_type: 'internal' }),
-  });
+  gtag('config', measurementId);
+  track('visit');
   if (live) {
     const tag = document.createElement('script');
     tag.async = true;
