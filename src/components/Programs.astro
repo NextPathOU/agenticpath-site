@@ -1,0 +1,46 @@
+---
+// Names and groups follow programs/CONTEXT.md in the command-center-ICM repository.
+const groups = [
+  {
+    pillar: 'know',
+    name: 'Know the market',
+    icon: 'M3 12h4l3-8 4 16 3-8h4',
+    programs: [
+      ['ICP targeting', 'Which companies to go after, and which to leave out.'],
+      ['Messaging framework', 'Why you, in one voice, for every buyer.'],
+      ['Competitive intelligence', 'What competitors do, and where you are stronger.'],
+    ],
+  },
+  {
+    pillar: 'found',
+    name: 'Get found',
+    icon: 'M11 4a7 7 0 105 12l4 4M11 8v6M8 11h6',
+    programs: [
+      ['SEO / AEO', 'Show up in search and in AI answers.'],
+      ['Blog', 'Articles that answer what your buyers ask.'],
+      ['PR', 'Attention from the press your buyers read.'],
+      ['Ambassadors', 'Customers and colleagues who spread the word.'],
+    ],
+  },
+  {
+    pillar: 'reach',
+    name: 'Reach accounts',
+    icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 110 8 4 4 0 010-8zm0 3a1 1 0 110 2 1 1 0 010-2z',
+    programs: [
+      ['High-intent bidding', 'Ads for people who are ready to buy.'],
+      ['Retargeting', 'Bring interested visitors back.'],
+      ['Competitor targeting', 'Be there when buyers compare.'],
+      ['Account-based marketing', 'A short list of companies, each with a reason to talk now.'],
+      ['Outbound', 'Personal messages that book good meetings.'],
+    ],
+  },
+];
+---
+<ul class="programs">
+  {groups.map((g) => (
+    <li class="ap-glass quiet" style={`--c:var(--pillar-${g.pillar})`}>
+      <h3 class="card-title"><span class="ap-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d={g.icon} /></svg></span>{g.name}</h3>
+      <dl>{g.programs.map(([name, note]) => <div><dt>{name}</dt><dd>{note}</dd></div>)}</dl>
+    </li>
+  ))}
+</ul>

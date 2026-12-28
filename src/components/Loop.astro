@@ -1,0 +1,16 @@
+---
+// How expert knowledge and agents work together. The last stop is the square, where the brand's route ends.
+const steps = [
+  ['Experts write it down', 'What we know from years of doing the work becomes a written practice.'],
+  ['Agents do the work', 'They follow the practice each time: research, drafts, checks and reports.'],
+  ['An expert decides', 'A person with experience corrects the work, and nothing goes out without approval.'],
+  ['The practice gets better', 'What we learn from your results goes back into it.'],
+];
+---
+<div class="ap-glass panel">
+  <ol class="ap-route">
+    {steps.map(([name, note], i) => (
+      <li class:list={[i === 2 && 'now']}><span class="k">{i + 1}</span><b>{name}</b><p>{note}</p></li>
+    ))}
+  </ol>
+</div>

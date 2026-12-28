@@ -1,10 +1,7 @@
-// The TidyCal booking page, as "username/booking-type". While it is empty, the
-// contact section and every call to action use the contact form instead.
-export const bookingPath: string = '';
+// Notes go to functions/api/note.ts, which runs on Cloudflare Pages. The full address
+// keeps the form working wherever the site itself is hosted.
+export const noteEndpoint = 'https://agenticpath-site.pages.dev/api/note';
 
-export const formUrl =
+// Shown only when a note could not be sent.
+export const backupFormUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLSd6_JaUBZmlDsEuRnHvLHHnYs9AA9WSED-D__tYVtDPusqkgg/viewform';
-
-export const demoUrl = 'https://demo.agenticpath.net';
-
-export const ctaLabel = bookingPath ? 'Book a call' : 'Get in touch';

@@ -2,7 +2,7 @@
 // and a click plays only the part that changed.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const ARRIVE = '.cards > li, .fit > li, .team > li, .tab-buttons > button, .lines > li, .ap-insights > li';
+const ARRIVE = '.cards > li, .fit > li, .programs > li, .founders > li, .ap-route > li, .tab-buttons > button, .lines > li, .ap-insights > li';
 const GROW = '.squares i, .ap-bars > div, .ap-rows > div, .ap-funnel > div';
 
 function play(root: HTMLElement) {
@@ -79,12 +79,6 @@ if (!calm.matches) {
   });
 }
 
-// Fog only moves while its portrait is on screen.
-const fog = new IntersectionObserver((entries) =>
-  entries.forEach((entry) => entry.target.classList.toggle('moving', entry.isIntersecting)),
-);
-document.querySelectorAll('[data-fog]').forEach((el) => fog.observe(el));
-
 // The call to action in the bar lights up when no other one is on screen.
 const barCta = document.querySelector('.bar-cta')!;
 const onScreen = new Set<Element>();
@@ -112,18 +106,25 @@ document.addEventListener('keydown', (e) => {
   menu.focus();
 });
 
-// The calendar comes from TidyCal, so it only loads when someone gets close to it.
-const calendar = document.querySelector('.tidycal-embed');
-if (calendar) {
-  const near = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      near.disconnect();
-      const script = document.createElement('script');
-      script.src = 'https://asset-tidycal.b-cdn.net/js/embed.js';
-      document.body.append(script);
-    },
-    { rootMargin: '800px' },
-  );
-  near.observe(calendar);
-}
+// The note is sent without leaving the page. If that fails, the words stay in the form.
+const note = document.getElementById('note') as HTMLFormElement;
+const noteError = document.getElementById('note-error')!;
+const noteSent = document.getElementById('note-sent')!;
+note.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = note.querySelector('button')!;
+  button.disabled = true;
+  button.textContent = 'Sending';
+  noteError.hidden = true;
+  // A preview sends to its own copy of the endpoint.
+  const endpoint = location.hostname.endsWith('.pages.dev') ? '/api/note' : note.action;
+  const sent = await fetch(endpoint, { method: 'POST', body: new FormData(note) }).then((r) => r.ok, () => false);
+  button.disabled = false;
+  button.textContent = 'Send note';
+  noteError.hidden = sent;
+  if (!sent) return;
+  note.reset();
+  note.hidden = true;
+  noteSent.hidden = false;
+  noteSent.focus();
+});

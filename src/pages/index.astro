@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Engagement from '../components/Engagement.astro';
 import Demo from '../components/Demo.astro';
-import Agents from '../components/Agents.astro';
+import Loop from '../components/Loop.astro';
+import Programs from '../components/Programs.astro';
 import Contact from '../components/Contact.astro';
 import gates from '../design-system/alternatives/arcade/assets/backgrounds/gates.svg?url';
-import { ctaLabel, demoUrl } from '../config';
 
 const problems = [
   ['Nobody owns marketing', 'It gets done between client work, or not at all.'],
@@ -19,17 +19,23 @@ const fit = [
   ['Grown by word of mouth', 'Referrals and reputation brought you this far.'],
   ['Ready to invest in growth', 'You have decided marketing is the next step.'],
 ];
+// The founders stay unnamed for now, and so do the companies they worked for.
+const founders: [string, string, string[]][] = [
+  ['The marketer', 'Runs paid and organic growth for B2B companies, measured by pipeline and revenue.', ['B2B performance marketing', 'Demand generation', 'RevOps', 'Experiments']],
+  ['The builder', 'Has led product management and development, and now builds the agents and the practices they follow.', ['Product management', 'Product development', 'Agents and automation', 'Analytics']],
+];
 ---
 <BaseLayout
-  title="AgenticPath | Marketing for founder-led B2B companies"
-  description="Marketing for founder-led B2B companies that have outgrown word of mouth. In two months we learn how you win customers today and build your first real marketing plan. Then we can run it for you, or you can."
+  title="AgenticPath | Marketing with an expert in the loop"
+  description="Marketing with an expert in the loop, for founder-led B2B companies that have outgrown word of mouth. We turn our own experience into battle-tested practices. Agents follow them, and an expert approves what goes out."
 >
   <section class="cover" aria-labelledby="cover-title">
     <img class="scene" src={gates} alt="" />
     <div class="wrap">
-      <h1 class="hero" id="cover-title">You have outgrown word of mouth.</h1>
-      <p class="lead">Marketing for founder-led B2B companies. In two months we learn how you win customers today and build your first real marketing plan. Then we can run it for you, or you can.</p>
-      <p class="actions" id="cover-actions"><a class="ap-btn primary large" href="#contact">{ctaLabel}</a><a class="ap-btn large" href="#demo">See the demo</a></p>
+      <h1 class="hero" id="cover-title">Marketing with an expert in the loop.</h1>
+      <p class="lead">Anyone can ask AI for marketing. We turn our own knowledge and experience into battle-tested practices. AI agents follow them, and an expert approves what goes out.</p>
+      <p class="for">For founder-led B2B companies that have outgrown word of mouth.</p>
+      <p class="actions" id="cover-actions"><a class="ap-btn primary large" href="#contact">Drop us a note</a><a class="ap-btn large" href="#demo">See the demo</a></p>
     </div>
   </section>
 
@@ -40,28 +46,48 @@ const fit = [
     </ul>
   </section>
 
+  <section class="wrap block" id="loop" aria-labelledby="loop-title">
+    <h2 class="title" id="loop-title">AI can write marketing. Experience knows what works.</h2>
+    <p class="lead">Claude or ChatGPT will give everyone an answer. Knowing which answer is right takes years of doing the work. We put those years into the system, and keep an expert in the loop.</p>
+    <div data-reveal><Loop /></div>
+  </section>
+
   <section class="wrap block" id="engagement" aria-labelledby="engagement-title">
     <h2 class="title" id="engagement-title">Two months. Then you decide.</h2>
     <p class="lead">One month to understand how you win customers today. One month to turn that into a plan. Execution after that is your call.</p>
     <div data-reveal><Engagement /></div>
   </section>
 
+  <section class="wrap block" id="programs" aria-labelledby="programs-title">
+    <h2 class="title" id="programs-title">Twelve programs. Your plan picks the ones you need.</h2>
+    <p class="lead">Agents do the repeatable work in each one. An expert leads it.</p>
+    <div data-reveal><Programs /></div>
+  </section>
+
   <section class="wrap block" id="demo" aria-labelledby="demo-title">
     <h2 class="title" id="demo-title">See what is working, in one place.</h2>
     <p class="lead">Every client gets their own portal. This one belongs to Acme Pumps, a company we made up. Press a tile to change the view.</p>
     <div data-reveal><Demo /></div>
-    <p class="after"><a class="ap-btn" href={demoUrl}>Open the full demo</a></p>
-  </section>
-
-  <section class="wrap block" id="agents" aria-labelledby="agents-title">
-    <h2 class="title" id="agents-title">Agents do the repeatable work. People approve what goes out.</h2>
-    <div data-reveal><Agents /></div>
   </section>
 
   <section class="wrap block" id="who" aria-labelledby="who-title">
     <h2 class="title" id="who-title">Who it is for</h2>
     <ul class="fit" data-reveal>
       {fit.map(([name, note]) => <li><h3 class="card-title">{name}</h3><p>{note}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap block" id="about" aria-labelledby="about-title">
+    <h2 class="title" id="about-title">Who we are</h2>
+    <p class="lead">Two founders with more than 20 years of experience between marketing and product, in scale-ups where results are measured.</p>
+    <ul class="founders" data-reveal>
+      {founders.map(([name, note, skills]) => (
+        <li class="ap-glass quiet">
+          <h3 class="subheading">{name}</h3>
+          <p>{note}</p>
+          <ul class="ap-kit" aria-label="Experience">{skills.map((skill) => <li>{skill}</li>)}</ul>
+        </li>
+      ))}
     </ul>
   </section>
 
