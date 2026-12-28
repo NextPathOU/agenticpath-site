@@ -93,6 +93,21 @@ main:focus{outline:0}
 .ap-route b{font-weight:400}
 .ap-route p{max-width:26ch;font-size:15px;line-height:1.5}
 
+/* one step is lit at a time, then the line runs on to the next. Pointing at the steps holds them still */
+.ap-route{--turn:2.6s}
+.ap-route :where(.k,b,p),.ap-route li:not(:last-child)::after{animation:0s linear calc(var(--n)*var(--turn)) infinite paused;animation-duration:calc(var(--turn)*4)}
+.ap-route .k{animation-name:step-lit}
+.ap-route b{animation-name:step-name}
+.ap-route p{animation-name:step-text}
+.ap-route li:not(:last-child)::after{content:"";position:absolute;left:50%;top:15px;width:calc(100% + 28px);height:2px;background:var(--signal-bright);transform:scaleX(0);transform-origin:left;animation-name:step-line}
+.ap-route.moving :is(.k,b,p),.ap-route.moving li::after{animation-play-state:running}
+.ap-route.moving:hover :is(.k,b,p),.ap-route.moving:hover li::after{animation-play-state:paused}
+@keyframes step-lit{3%,24%{background:var(--signal);border-color:var(--signal);color:var(--on-signal);box-shadow:0 0 22px var(--signal-edge);transform:scale(1.15)}0%,28%,to{background:var(--ground);border-color:var(--signal-deep);color:var(--ink);box-shadow:0 0 0 transparent;transform:none}}
+@keyframes step-name{3%,24%{color:var(--signal-text)}0%,28%,to{color:var(--ink)}}
+@keyframes step-text{3%,24%{color:var(--ink)}0%,28%,to{color:var(--ink-muted)}}
+@keyframes step-line{0%,16%{transform:scaleX(0);opacity:1}25%{transform:none;opacity:1}30%,to{transform:none;opacity:0}}
+@keyframes step-line-down{0%,16%{transform:scaleY(0);opacity:1}25%{transform:none;opacity:1}30%,to{transform:none;opacity:0}}
+
 /* programs */
 .programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .programs .card-title{display:flex;align-items:center;gap:14px}
@@ -182,6 +197,7 @@ main:focus{outline:0}
  .ap-route li{grid-template-columns:32px minmax(0,1fr);justify-items:start;gap:4px 18px;text-align:left}
  .ap-route .k{grid-row:1/3;margin:0}
  .ap-route li:not(:last-child)::before{left:15px;top:16px;width:2px;height:calc(100% + 26px)}
+ .ap-route li:not(:last-child)::after{left:15px;top:16px;width:2px;height:calc(100% + 26px);transform:scaleY(0);transform-origin:top;animation-name:step-line-down}
  .ap-route p{max-width:none}
 }
 @media (max-width:560px){

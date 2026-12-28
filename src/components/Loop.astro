@@ -1,5 +1,5 @@
 ---
-// How expert knowledge and agents work together. The last stop is the square, where the brand's route ends.
+// How expert knowledge and agents work together. The steps light up one after another, see site.css. The last stop is the square, where the brand's route ends.
 const steps = [
   ['Experts write it down', 'What we know from years of doing the work becomes a written practice.'],
   ['Agents do the work', 'They follow the practice each time: research, drafts, checks and reports.'],
@@ -8,9 +8,9 @@ const steps = [
 ];
 ---
 <div class="ap-glass panel">
-  <ol class="ap-route">
+  <ol class="ap-route" data-moves>
     {steps.map(([name, note], i) => (
-      <li class:list={[i === 2 && 'now']}><span class="k">{i + 1}</span><b>{name}</b><p>{note}</p></li>
+      <li style={`--n:${i}`}><span class="k">{i + 1}</span><b>{name}</b><p>{note}</p></li>
     ))}
   </ol>
 </div>
