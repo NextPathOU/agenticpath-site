@@ -18,6 +18,6 @@ const gatesOnly = `data:image/svg+xml,${encodeURIComponent(gatesSvg.slice(0, sta
 ---
 <div class="scene" aria-hidden="true">
   <img src={horizon} alt="" loading={gates ? 'eager' : 'lazy'} />
-  <div class="fog" data-fog style={`--f:url(${fog})`}><i></i><i></i></div>
+  <div class="fog" data-moves style={`--f:url(${fog})`}><i></i><i></i></div>
   {gates && <img src={gatesOnly} alt="" />}
 </div>

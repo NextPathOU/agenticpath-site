@@ -77,11 +77,11 @@ if (!calm.matches) {
   });
 }
 
-// Fog only moves while it is on screen.
-const fog = new IntersectionObserver((entries) =>
+// The fog and the expert loop only move while they are on screen.
+const moves = new IntersectionObserver((entries) =>
   entries.forEach((entry) => entry.target.classList.toggle('moving', entry.isIntersecting)),
 );
-document.querySelectorAll('[data-fog]').forEach((el) => fog.observe(el));
+document.querySelectorAll('[data-moves]').forEach((el) => moves.observe(el));
 
 // The call to action in the bar lights up when no other one is on screen.
 const barCta = document.querySelector('.bar-cta')!;
