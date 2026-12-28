@@ -4,6 +4,7 @@ import '../design-system/alternatives/arcade/tokens.css';
 import '../design-system/components/components.css';
 import '../design-system/alternatives/arcade/components/arcade.css';
 import '../styles/site.css';
+import Consent from '../components/Consent.astro';
 import lockup from '../design-system/alternatives/arcade/assets/logos/lockup-lit.svg?url';
 import wordmark from '../design-system/assets/wordmark-on-dark.svg?url';
 import michroma from '../design-system/alternatives/arcade/assets/fonts/Michroma-latin.woff2?url';
@@ -87,11 +88,11 @@ const sections = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-bar" id="site-bar">
       <div class="wrap">
-        <a class="home" href="#top"><img src={lockup} alt="AgenticPath home" width="660" height="108" /></a>
+        <a class="home" href="/#top"><img src={lockup} alt="AgenticPath home" width="660" height="108" /></a>
         <nav id="site-nav" aria-label="Sections">
-          {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+          {sections.map(([id, label]) => <a href={`/#${id}`}>{label}</a>)}
         </nav>
-        <a class="ap-btn bar-cta" href="#contact">Drop us a note</a>
+        <a class="ap-btn bar-cta" href="/#contact">Drop us a note</a>
         <button class="ap-iconbtn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
@@ -104,9 +105,14 @@ const sections = [
       <div class="wrap">
         <img src={wordmark} alt="AgenticPath" width="569" height="100" loading="lazy" />
         <span>©2026 AgenticPath</span>
-        <a href="#top">Back to top</a>
+        <nav aria-label="Footer">
+          <a href="/privacy/">Privacy</a>
+          <button id="consent-change" type="button" hidden>Analytics choice</button>
+          <a href="#top">Back to top</a>
+        </nav>
       </div>
     </footer>
+    <Consent />
     <script>
       import '../scripts/site.ts';
     </script>

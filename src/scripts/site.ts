@@ -1,3 +1,5 @@
+import { track } from './track';
+
 // Motion follows the customer portal: a part arrives once, then stays still,
 // and a click plays only the part that changed.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,6 +55,7 @@ document.querySelectorAll<HTMLElement>('.tabs').forEach((tabs) => {
       view.classList.add('swap');
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === next)));
       current = next;
+      track('demo_view', { view: button.querySelector('b')!.textContent! });
       play(view);
     }),
   );
@@ -111,10 +114,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 // The note is sent without leaving the page. If that fails, the words stay in the form.
-const note = document.getElementById('note') as HTMLFormElement;
+const note = document.getElementById('note') as HTMLFormElement | null;
 const noteError = document.getElementById('note-error')!;
 const noteSent = document.getElementById('note-sent')!;
-note.addEventListener('submit', async (e) => {
+note?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const button = note.querySelector('button')!;
   button.disabled = true;
@@ -126,6 +129,7 @@ note.addEventListener('submit', async (e) => {
   button.disabled = false;
   button.textContent = 'Send note';
   noteError.hidden = sent;
+  track(sent ? 'generate_lead' : 'note_error');
   if (!sent) return;
   note.reset();
   note.hidden = true;

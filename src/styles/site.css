@@ -142,7 +142,22 @@ main:focus{outline:0}
 .site-foot{border-top:1px solid var(--line);background:var(--ground)}
 .site-foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;min-height:88px;font-size:14px;color:var(--ink-muted)}
 .site-foot img{width:auto;height:20px}
-.site-foot a{display:flex;align-items:center;min-height:44px;margin-left:auto}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:auto}
+.site-foot :is(a,button){display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.site-foot button[hidden]{display:none}
+
+/* the question about analytics */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;max-width:860px;margin:0 auto;padding:18px 22px;border:1px solid var(--signal-deep);background:var(--overlay)}
+.consent[hidden]{display:none}
+.consent:focus{outline:0}
+.consent p{flex:1 1 22em;margin:0;font-size:15px}
+.consent div{display:flex;gap:10px}
+.consent .ap-btn{min-width:112px;justify-content:center}
+
+/* privacy page */
+.prose{max-width:820px;margin-left:auto;margin-right:auto;padding-bottom:var(--space-96)}
+.prose .subheading{margin:40px 0 10px}
+.prose p:not(.lead)+p{margin-top:12px}
 
 /* motion, as in the customer portal. The shared components turn it all off for reduced motion */
 @keyframes mo-rise{from{opacity:0;transform:translateY(16px)}}
