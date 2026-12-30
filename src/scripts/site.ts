@@ -80,7 +80,7 @@ if (!calm.matches) {
   });
 }
 
-// The fog and the expert loop only move while they are on screen.
+// The fog, the city and the expert loop only move while they are on screen.
 const moves = new IntersectionObserver((entries) =>
   entries.forEach((entry) => entry.target.classList.toggle('moving', entry.isIntersecting)),
 );
