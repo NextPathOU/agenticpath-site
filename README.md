@@ -42,6 +42,7 @@ The form posts to `functions/api/note.ts`, which files the note with the Google 
 The [tracking plan](https://claude.ai/artifact/68DJtpBdQCbtn9qcd9tGdN) says what is measured and why.
 
 - **Google Analytics** loads only on agenticpath.net, and only after a visitor accepts. While `measurementId` in `src/config.ts` is empty, visitors see no question and nothing is measured. Previews show the question and print the events in the browser console instead of sending them.
+- **Count visits with the `visit` event,** not `page_view`. Google sends `page_view` itself, without the person or agent label. All our own events carry it as `visitor_type`.
 - **The visit count** needs an Analytics Engine binding named `VISITS` on the Cloudflare Pages project (dataset `agenticpath_visits`). Without it the site works and counts nothing. Cloudflare keeps the data for three months.
 - **Your own visits** stay out of Google Analytics reports after you open `https://agenticpath.net/?team` once in each browser, if the Internal Traffic filter is active in GA4.
 
