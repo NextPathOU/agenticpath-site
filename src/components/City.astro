@@ -1,0 +1,92 @@
+---
+// Four agents travel the road as lights. Each one that arrives raises a taller building.
+// Drawn on the same 1600 x 1000 picture as horizon.svg. Without motion it shows the finished city.
+const colors = ['#5eead4', '#ff7ac0', '#ffb627', '#b9a5ff'];
+const heights = [62, 96, 140, 176, 236, 306, 392];
+const lanes = [-0.54, -0.18, 0.18, 0.54];
+const loop = 13; // seconds
+const travel = 2.1;
+const ghosts = 7;
+const vanishing = { x: 1130, y: 560 };
+
+const f = (n: number, digits = 1) => Number(n.toFixed(digits));
+const pct = (seconds: number) => (seconds / loop) * 100;
+
+type Point = { x: number; y: number; scale: number };
+const at = (lane: number, distance: number): Point => ({
+  x: vanishing.x + (900 * lane) / distance,
+  y: vanishing.y + 1440 / distance,
+  scale: Math.max(0.3, 3.6 / distance),
+});
+const path = (lane: number) => Array.from({ length: 27 }, (_, i) => at(lane, 3.6 + (30.4 * i) / 26));
+const place = (p: Point) => `transform:translate(${f(p.x)}px,${f(p.y)}px) scale(${f(p.scale, 3)})`;
+
+const travelFrames = (name: string, points: Point[], from: number, to: number) => {
+  const last = points.length - 1;
+  const steps = points.map((p, i) => `${f(from + 0.01 + ((to - from - 0.02) * i) / last, 2)}%{opacity:${i === 0 || i === last ? 0 : 1};${place(p)}}`);
+  return `@keyframes ${name}{0%,${f(from, 2)}%{opacity:0;${place(points[0])}}${steps.join('')}100%{opacity:0;${place(points[last])}}}`;
+};
+
+const buildings = heights.map((height, i) => {
+  const arrives = travel + i * 0.8;
+  const windows = [];
+  for (let row = 0; row < Math.floor((height - 22) / 24); row++)
+    for (let col = 0; col < 3; col++)
+      if ((row * 7 + col * 5 + i * 3) % 4)
+        windows.push({ x: 8 + col * 13, y: 14 - height + row * 24, fill: (row + col + i) % 3 ? '#fff3cf' : colors[i % 4] });
+  return {
+    height, windows, color: colors[i % 4], x: 1142 + i * 61, name: `city-up-${i}`,
+    css: `@keyframes city-up-${i}{0%,${f(pct(arrives))}%{transform:scaleY(0);animation-timing-function:cubic-bezier(.2,.9,.25,1)}${f(pct(arrives + 0.9))}%,92%{transform:none;opacity:1}97%{transform:none;opacity:0}97.1%,100%{transform:scaleY(0);opacity:0}}`,
+  };
+});
+
+// One agent for each building, then four more that keep the road busy while the city stands.
+const agents = [
+  ...heights.map((_, i) => ({ lane: i % 4, start: i * 0.8, time: travel, rest: [1, 3, 5, 8, 12, 16, 20][i] as number | null })),
+  ...[0, 1, 2, 3].map((i) => ({ lane: (i + 3) % 4, start: 6 + i * 0.9, time: 2.6, rest: null })),
+].map(({ lane, start, time, rest }, i) => {
+  const points = path(lanes[lane]);
+  return {
+    name: `city-go-${i}`,
+    color: colors[lane],
+    still: rest === null ? 'opacity:0' : place(points[rest]),
+    css: travelFrames(`city-go-${i}`, points, pct(start), pct(start + time)),
+  };
+});
+const trail = Array.from({ length: ghosts + 1 }, (_, i) => ghosts - i); // the light itself is drawn last
+const css = [...buildings, ...agents].map((x) => x.css).join('');
+---
+<svg class="city" data-moves viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice" style={`--loop:${loop}s`}>
+  <defs>
+    {buildings.map((b, i) => (
+      <linearGradient id={`city-fill-${i}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color={b.color} stop-opacity=".5" /><stop offset="1" stop-color={b.color} stop-opacity=".1" />
+      </linearGradient>
+    ))}
+  </defs>
+  {lanes.map((lane, i) => {
+    const [near, far] = [at(lane, 3.6), at(lane, 60)];
+    return <path d={`M${f(near.x)} ${f(near.y)}L${f(far.x)} ${f(far.y)}`} stroke={colors[i]} stroke-width="2" opacity=".35" />;
+  })}
+  <g class="towers">
+    {buildings.map((b, i) => (
+      <g transform={`translate(${b.x},561)`}>
+        <g class="mv" style={`--name:${b.name}`}>
+          <rect y={-b.height} width="50" height={b.height} fill="#130a3a" />
+          <rect y={-b.height} width="50" height={b.height} fill={`url(#city-fill-${i})`} stroke={b.color} stroke-width="2.5" />
+          {b.windows.map((w) => <rect x={w.x} y={w.y} width="8" height="11" fill={w.fill} opacity=".9" />)}
+        </g>
+      </g>
+    ))}
+  </g>
+  {agents.map((a) => trail.map((g) => (
+    <g class="mv" style={`--name:${a.name};--late:${f(g * 0.07, 2)}s;${a.still}`}>
+      <g opacity={g ? f(0.34 * (1 - g / (ghosts + 1)), 2) : 1}>
+        {!g && <><circle r="46" fill={a.color} opacity=".18" /><circle r="30" fill={a.color} opacity=".3" /></>}
+        <circle r={f(18 * (1 - g * 0.085))} fill={a.color} />
+        {!g && <circle r="9" fill="#fff" />}
+      </g>
+    </g>
+  )))}
+</svg>
+<style is:inline set:html={css}></style>

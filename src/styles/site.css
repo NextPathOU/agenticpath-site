@@ -27,7 +27,7 @@ main:focus{outline:0}
 .site-bar nav a:hover{color:var(--ink)}
 #menu{display:none}
 
-/* first screen: the road runs through the three gates */
+/* first screen: agents travel the road and the city grows, see City.astro */
 .cover{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:min(780px,calc(100svh - 72px))}
 .scene{--at:100%;position:absolute;inset:0;z-index:-2;overflow:hidden}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at) 100%}
@@ -38,6 +38,15 @@ main:focus{outline:0}
 .fog.moving i{animation-play-state:running}
 @keyframes drift{to{transform:translate(calc(var(--size)*-1),calc(var(--size)*-1))}}
 @keyframes drift-back{from{transform:translate(calc(var(--size)*-1),0)}to{transform:translate(0,calc(var(--size)*-1))}}
+/* the city uses the middle of the picture, so a wide screen keeps the towers. Its fog is lighter */
+.grows img{object-position:100% 50%}
+.grows .fog i{opacity:.4}
+.grows .fog i+i{opacity:.28}
+.city{position:absolute;inset:0;width:100%;height:100%}
+.towers{transform-origin:1130px 561px}
+.city .mv{animation:var(--name) var(--loop) linear var(--late,0s) infinite backwards paused}
+.city.moving .mv{animation-play-state:running}
+@media (prefers-reduced-motion:reduce),(scripting:none){.city .mv{animation:none}}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ground) 12%,color-mix(in srgb,var(--ground) 82%,transparent) 42%,transparent 62%)}
 .cover .wrap{padding-top:48px;padding-bottom:64px}
 .cover .hero{max-width:12em}
@@ -175,16 +184,19 @@ main:focus{outline:0}
 .play .ap-funnel i{animation:mo-x 1s var(--ease) calc(var(--i)*90ms + .1s) backwards}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+@media (min-width:1600px){.towers{transform:scale(.86)}}
+@media (min-width:2000px){.towers{transform:scale(.72)}}
 @media (max-width:1300px){
  .hero{font-size:44px}
  .cover .lead{max-width:26em}
 }
 @media (max-width:1160px){
- /* words above, gates below */
+ /* words above, city below */
  .cover{align-items:start;min-height:0}
  .cover .wrap{padding-top:40px;padding-bottom:max(300px,36vw)}
- .cover .scene{inset:auto 0 0;height:max(360px,44vw);--at:93%;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+ .cover .scene{inset:auto 0 0;height:max(360px,44vw);-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
  .cover::before{content:none}
+ .towers{transform:scale(.8)}
 }
 @media (max-width:1100px){
  .cards,.fit{grid-template-columns:repeat(2,minmax(0,1fr))}
