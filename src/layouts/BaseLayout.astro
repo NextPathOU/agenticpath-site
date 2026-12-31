@@ -36,27 +36,8 @@ const structuredData = {
       url: 'https://agenticpath.net/',
       publisher: { '@id': 'https://agenticpath.net/#organization' },
     },
-    {
-      '@type': 'Service',
-      '@id': 'https://agenticpath.net/#service',
-      name: 'Marketing audit and go-to-market plan',
-      serviceType: 'Marketing audit and go-to-market strategy for founder-led B2B companies',
-      provider: { '@id': 'https://agenticpath.net/#organization' },
-      description,
-      audience: {
-        '@type': 'BusinessAudience',
-        audienceType: 'Founder-led B2B companies that grew by word of mouth and have nobody running marketing',
-      },
-    },
   ],
 };
-const sections = [
-  ['problem', 'The problem'],
-  ['loop', 'Expert in the loop'],
-  ['programs', 'Programs'],
-  ['demo', 'Demo'],
-  ['about', 'Who we are'],
-];
 ---
 <!doctype html>
 <html lang="en">
@@ -89,13 +70,7 @@ const sections = [
     <header class="site-bar" id="site-bar">
       <div class="wrap">
         <a class="home" href="/#top"><img src={lockup} alt="AgenticPath home" width="660" height="108" /></a>
-        <nav id="site-nav" aria-label="Sections">
-          {sections.map(([id, label]) => <a href={`/#${id}`}>{label}</a>)}
-        </nav>
         <a class="ap-btn bar-cta" href="/#contact">Drop us a note</a>
-        <button class="ap-iconbtn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </button>
       </div>
     </header>
     <main id="main" tabindex="-1">

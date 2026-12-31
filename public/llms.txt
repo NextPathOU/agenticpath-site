@@ -1,12 +1,9 @@
 # AgenticPath
 
-> Marketing with an expert in the loop, for founder-led B2B companies that have outgrown word of mouth.
-
-AgenticPath turns the knowledge and experience of its founders into battle-tested practices. Agents follow them, and an expert approves what goes out. The plan for each company picks from twelve programs: ICP targeting, messaging framework, competitive intelligence, SEO / AEO, blog, PR, ambassadors, high-intent bidding, retargeting, competitor targeting, account-based marketing and outbound.
+> Marketing with an expert in the loop. We help founder-led B2B companies grow beyond word of mouth.
 
 ## Pages
 
-- [AgenticPath home](https://agenticpath.net/): the offer, who it is for, and who we are.
-- [Programs](https://agenticpath.net/#programs): the twelve programs.
+- [AgenticPath home](https://agenticpath.net/): who we are and who we work with.
 - [Drop us a note](https://agenticpath.net/#contact): get in touch.
 - [Sitemap](https://agenticpath.net/sitemap-index.xml)
