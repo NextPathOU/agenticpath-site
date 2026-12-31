@@ -21,10 +21,10 @@ A push to `main` publishes the site through `.github/workflows/deploy.yml`. Clou
 | `functions/api/note.ts` | Receives the "Drop us a note" form. Runs on Cloudflare Pages |
 | `functions/_middleware.ts` | Labels every visit as a person, an agent or a crawler, and counts it. `public/_routes.json` lists the paths it covers |
 | `src/config.ts` | Where notes are sent, the backup form, and the Google Analytics ID |
-| `src/pages/index.astro` | The homepage text and the order of its sections |
-| `src/components/` | The backgrounds with fog, the loop, the programs, the demo portal and the contact section |
+| `src/pages/index.astro` | The homepage text. The page is a business card, so services, prices and the demo stay off it |
+| `src/components/` | The background with fog and the growing city, the contact section and the analytics question |
 | `src/layouts/BaseLayout.astro` | Page head, top bar and footer |
-| `src/scripts/site.ts` | Motion, tabs, the phone menu and sending a note |
+| `src/scripts/site.ts` | Motion and sending a note |
 | `src/scripts/track.ts` | The analytics question, and what is sent to Google Analytics after a yes |
 | `src/pages/privacy.astro` | What we keep about visitors. Update it when tracking changes |
 | `src/styles/site.css` | Layout of this website only |
@@ -50,5 +50,3 @@ Columns in the visit count: `blob1` label, `blob2` name, `blob3` purpose, `blob4
 ## Design
 
 The look is [Arcade](https://github.com/NextPathOU/command-center-ICM/tree/main/customers/agenticpath/design-system/alternatives/arcade), in the command-center-ICM repository. `src/design-system/` keeps the same folder layout, so an update is a copy of the changed files.
-
-The demo numbers come from the demo portal in the agenticpath-customer-portals repository, `demos/current/index.html`. Everything about Acme Pumps is invented and must stay marked as demo data.

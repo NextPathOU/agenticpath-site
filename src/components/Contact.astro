@@ -8,13 +8,13 @@ import { backupFormUrl, noteEndpoint } from '../config';
     <div class="ap-glass panel" data-reveal>
       <div>
         <h2 class="title" id="contact-title">Drop us a note.</h2>
-        <p class="lead">Tell us what marketing should do for you. We read every note and reply ourselves.</p>
+        <p class="lead">We read every note and reply ourselves.</p>
       </div>
       <form id="note" action={noteEndpoint} method="post">
         <div class="ap-field"><input id="note-name" name="name" autocomplete="name" placeholder=" " maxlength="200" required /><label for="note-name">Your name</label></div>
         <div class="ap-field"><input id="note-email" name="email" type="email" autocomplete="email" placeholder=" " maxlength="200" required /><label for="note-email">Work email</label></div>
         <div class="ap-field"><input id="note-company" name="company" autocomplete="organization" placeholder=" " maxlength="200" required /><label for="note-company">Company</label></div>
-        <div class="ap-field"><textarea id="note-message" name="message" rows="5" placeholder=" " maxlength="5000" required></textarea><label for="note-message">What do you want marketing to do?</label></div>
+        <div class="ap-field"><textarea id="note-message" name="message" rows="5" placeholder=" " maxlength="5000" required></textarea><label for="note-message">What is on your mind?</label></div>
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <button class="ap-btn primary large" type="submit">Send note</button>
         <p class="ap-muted">We use your details only to reply to you. <a href="/privacy/">Privacy</a></p>
